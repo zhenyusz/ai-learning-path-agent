@@ -1,0 +1,80 @@
+Topic ID: GEO-01
+Title: Explore a geospatial API from its landing page
+Level: beginner
+Roles: evaluator, gis_analyst, developer
+Source: https://docs.ogc.org/is/17-069r4/17-069r4.html
+OGC API - Features is an open standard for sharing vector features over the web. The entry point is the landing page at path "/". It links to the API definition, the conformance declaration and the list of collections. A collection is a set of features, such as buildings, and each collection links to its own items. Clients can move through the API by following links instead of building every URL by hand.
+Practice task: Open the landing page of an OGC API - Features server, follow the collections link and write down the ID of one collection.
+
+Topic ID: GEO-02
+Title: Read the OpenAPI description of a geospatial API
+Level: beginner
+Roles: evaluator, developer
+Source: https://docs.pygeoapi.io/en/latest/openapi.html
+OGC API standards use OpenAPI to describe an API for developers. In pygeoapi, an open source server, the description is generated from the server configuration and is available at the /openapi endpoint as a Swagger page. Each dataset appears under /collections, and its items endpoint lists the parameters for filtering, paging and sorting. You can send test requests from the Swagger page before you write code.
+Practice task: Open a server's /openapi page, find the items endpoint for one dataset and list its query parameters.
+
+Topic ID: GEO-03
+Title: Read a GeoJSON Feature
+Level: beginner
+Roles: evaluator, gis_analyst, developer
+Source: https://datatracker.ietf.org/doc/html/rfc7946
+GeoJSON is a JSON format for geographic data. A Feature object has a geometry member, which holds a geometry object or null, and a properties member, which holds an object or null. An id is optional and is a string or a number. A FeatureCollection has a features array of Feature objects. The media type is application/geo+json.
+Practice task: Take one Feature from an API response and label its geometry type, its coordinates and two of its properties.
+
+Topic ID: GEO-04
+Title: Get coordinate order right
+Level: beginner
+Roles: gis_analyst, developer
+Source: https://datatracker.ietf.org/doc/html/rfc7946
+In GeoJSON, the first two elements of a position are longitude and latitude, in that order. An optional third element is height in meters above or below the WGS 84 ellipsoid. GeoJSON coordinates use the WGS 84 geographic coordinate reference system in decimal degrees. Many people say "latitude, longitude" out loud, so swapped coordinates are an easy mistake: the point lands in the wrong part of the world.
+Practice task: Write a GeoJSON Point for a place you know, plot it on a map and confirm that it lands in the right place.
+
+Topic ID: GEO-05
+Title: Filter features with a bounding box
+Level: intermediate
+Roles: gis_analyst, developer
+Source: https://docs.ogc.org/is/17-069r4/17-069r4.html
+The bbox query parameter returns only features whose geometry intersects a rectangle. For a two-dimensional box, send four numbers: lower-left longitude, lower-left latitude, upper-right longitude, upper-right latitude. The values are read as WGS 84 longitude and latitude unless a bbox-crs parameter says otherwise. Six numbers are used when the box includes height.
+Example: /collections/buildings/items?bbox=-117.9,33.8,-117.7,34.0
+Practice task: Request the features for a small area, then enlarge the box and compare the number of features returned.
+
+Topic ID: GEO-06
+Title: Page through large result sets
+Level: intermediate
+Roles: gis_analyst, developer
+Source: https://docs.ogc.org/is/17-069r4/17-069r4.html
+The limit parameter sets the most features a response may contain. If you ask for more than the server's maximum, the server uses its maximum and does not return an error. When more features match than were returned, the response should include a link with the relation "next". Follow that link until no next link is returned. If present, numberMatched is the total that match and numberReturned is the count in this response.
+Practice task: Request a collection with limit=10, follow the next link twice and confirm that no feature is repeated.
+
+Topic ID: GEO-07
+Title: Filter features by date and time
+Level: intermediate
+Roles: gis_analyst, developer
+Source: https://docs.ogc.org/is/17-069r4/17-069r4.html
+The datetime parameter accepts a single date-time or an interval. Date-times follow RFC 3339, for example 2025-02-12T23:20:50Z. An interval uses a slash between start and end. For an open-ended interval, use two dots or an empty string in place of the start or end, for example 2025-01-01T00:00:00Z/.. for everything from that moment on.
+Practice task: Write three datetime values for the same dataset: one instant, one closed interval and one open-ended interval.
+
+Topic ID: GEO-08
+Title: Handle errors from a geospatial API
+Level: intermediate
+Roles: developer
+Source: https://docs.ogc.org/is/17-069r4/17-069r4.html
+In OGC API - Features, a 400 response means the server saw a client error, such as a query parameter that is not in the API definition or a parameter with an invalid value. A 404 means the resource does not exist, such as a wrong collection ID or feature ID. Check the API definition for the other status codes a server can return.
+Practice task: Trigger a 400 with a misspelled parameter and a 404 with a wrong collection ID, then record how each response differs.
+
+Topic ID: GEO-09
+Title: Work with other coordinate reference systems
+Level: advanced
+Roles: gis_analyst, developer
+Source: https://docs.pygeoapi.io/en/latest/crs.html
+A server that supports OGC API - Features Part 2 can accept and return coordinates in other coordinate reference systems (CRS). Use bbox-crs to state the CRS of your bounding box, and crs to choose the CRS of the features returned. The Content-Crs response header tells you which CRS the data uses. Identify a CRS by URI, such as http://www.opengis.net/def/crs/OGC/1.3/CRS84. In pygeoapi, a CRS that is not in the collection's configured list returns an error.
+Practice task: Check which CRSs a collection supports, request one feature in two of them and compare the coordinates.
+
+Topic ID: GEO-10
+Title: Build valid polygons
+Level: advanced
+Roles: gis_analyst, developer
+Source: https://datatracker.ietf.org/doc/html/rfc7946
+A GeoJSON Polygon is made of linear rings. A linear ring is closed: its first and last positions must be identical. Rings follow the right-hand rule, so exterior rings run counterclockwise and holes run clockwise. A bbox member lists all axes of the southwest corner, then all axes of the northeast corner.
+Practice task: Write a Polygon with one hole, then check that both rings are closed and run in the correct directions.

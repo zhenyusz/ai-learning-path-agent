@@ -1,0 +1,79 @@
+Topic ID: SAAS-01
+Title: Create the organization account
+Level: beginner
+Roles: evaluator, admin
+Source: https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch
+This knowledge base uses GitHub as its example SaaS product. An organization is a shared account where a company manages people, repositories and permissions together. A new organization starts with no repositories. You add them by creating new repositories or by transferring existing ones.
+Practice task: Create a test organization, add one repository and note which plan the organization is on.
+
+Topic ID: SAAS-02
+Title: Assign organization roles
+Level: beginner
+Roles: evaluator, admin
+Source: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+A role is a set of permissions that you assign to a person or a team. Organization owners have complete administrative access. Limit this role, but keep at least two owners. Member is the default non-administrative role. Billing managers manage billing settings, such as payment information.
+Practice task: List the people in a pilot group and choose a role for each one, with at least two owners and a reason for each owner.
+
+Topic ID: SAAS-03
+Title: Invite people to the organization
+Level: beginner
+Roles: admin
+Source: https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization
+Invite a person by GitHub username or email address. They receive an email with an invitation link. If you invite by email, that address must match a verified address on the person's GitHub account. On a paid per-user plan, an unused license must be available first. If the organization requires two-factor authentication, the person must turn it on before accepting.
+Practice task: Write a checklist that a new user completes before they accept an invitation.
+
+Topic ID: SAAS-04
+Title: Organize access with teams
+Level: intermediate
+Roles: admin
+Source: https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams
+Teams group organization members so that you can manage access and send notifications together. A team can have admin, read or write access to repositories. Teams can be nested: child teams inherit the parent team's access. Give parent teams only the access that is safe for every member below them. Secret teams cannot be nested. Outside collaborators cannot join a team.
+Practice task: Draw a parent team and two child teams, and mark what access each one inherits.
+
+Topic ID: SAAS-05
+Title: Require two-factor authentication safely
+Level: intermediate
+Roles: admin
+Source: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization
+Organization owners can require two-factor authentication (2FA). Turn on 2FA for your own account first, and notify people before you enforce it. Members without 2FA keep their membership but lose access to organization resources until they turn it on. Outside collaborators without 2FA are removed, including bots and service accounts.
+Practice task: Write the rollout steps in order: check who has 2FA, notify them, fix service accounts, then enforce.
+
+Topic ID: SAAS-06
+Title: Plan SAML single sign-on
+Level: advanced
+Roles: evaluator, admin
+Source: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on
+SAML single sign-on (SSO) lets a company control access through its identity provider (IdP). On GitHub it requires GitHub Enterprise Cloud. Connect the IdP before you enable SSO. SSO can be disabled, enabled but not enforced, or enforced. Enable it first, confirm that members can sign in through the IdP, then enforce it. For API and command-line access, members must authorize their token or SSH key.
+Practice task: Write a rollout plan with a test stage before enforcement and a check for scripts that use tokens.
+
+Topic ID: SAAS-07
+Title: Make a first authenticated API request
+Level: beginner
+Roles: developer
+Source: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
+Send your token in the Authorization header, in the form "Authorization: Bearer YOUR-TOKEN". Invalid credentials return 401 Unauthorized. A missing token, or one without enough permission, can return 403 Forbidden or 404 Not Found. GitHub recommends a fine-grained personal access token for personal use and a GitHub App for work on behalf of an organization. Keep tokens secret.
+Practice task: Send one request with a valid token and one with an invalid token, then compare the status codes.
+
+Topic ID: SAAS-08
+Title: Work within API rate limits
+Level: intermediate
+Roles: developer
+Source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+GitHub allows 60 REST requests an hour without authentication and 5,000 an hour for an authenticated user. The x-ratelimit-remaining header shows what is left, and x-ratelimit-reset shows when the window resets, in UTC epoch seconds. Going over a limit returns 403 or 429. If a retry-after header is present, wait that many seconds before you retry.
+Practice task: Write the retry rule your script should follow for a 429 response, using the response headers.
+
+Topic ID: SAAS-09
+Title: Receive events with webhooks
+Level: intermediate
+Roles: developer
+Source: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
+A webhook sends data to your server when an event happens, so you do not have to poll the API. Subscribe only to the events you need. Use HTTPS and a webhook secret to check that a delivery came from GitHub. Reply with a 2XX status within 10 seconds, and process long jobs in a queue. The X-GitHub-Delivery header is unique to each event and helps you guard against replays.
+Practice task: Sketch a webhook receiver that checks the secret, replies quickly and queues the work.
+
+Topic ID: SAAS-10
+Title: Review activity in the audit log
+Level: advanced
+Roles: admin
+Source: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+The audit log lists actions that affect the organization within the last 180 days. Only owners can open it. By default it shows the past three months, so add a date range with the created qualifier to see older events. Use the action qualifier to find one type of event.
+Practice task: Write two audit log searches: one for billing activity and one for events in a past date range.
